@@ -107,9 +107,12 @@ function settleSoundInvite({ remember = true } = {}) {
 window.addEventListener('resize', placeSoundInvite);
 // The label's width changes when the web font arrives and with the language.
 new ResizeObserver(placeSoundInvite).observe(soundButton);
+// The invitation stays open while another view is shown, so the instructions it
+// replaces do not flash on the way back; its place is measured again on return.
 window.addEventListener('garden:pagechange', (event) => {
-  if (event.detail.page === 'garden') openSoundInvite();
-  else settleSoundInvite({ remember: false });
+  if (event.detail.page !== 'garden') return;
+  if (soundInviteOpen()) placeSoundInvite();
+  else openSoundInvite();
 });
 
 async function toggleSound() {
