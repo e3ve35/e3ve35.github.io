@@ -1,4 +1,4 @@
-import { translations } from './translations.js?v=sound-invite-1';
+import { translations } from './translations.js';
 
 const languages = ['en', 'zh-Hans', 'ja'];
 const preferenceKey = 'evelyn-site-language';

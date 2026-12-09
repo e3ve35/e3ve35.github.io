@@ -1,15 +1,15 @@
-import './site.js?v=sound-invite-1';
+import './site.js';
 import * as THREE from './vendor/three.module.min.js';
-import { AsciiPollen } from './pollen.js?v=seasonal-pollen-1';
-import { createLily, createPoppy, createChrysanthemum, makeChrysanthemumAssets, makeFlowerAssets, seededRandom, updateFlowerMotion } from './flowers.js?v=review-fixes-1';
-import { createSnowdrop, makeSnowdropAssets } from './snowdrops.js?v=review-fixes-1';
-import { GardenAudio, flowerNote, loadSoundLibrary } from './audio.js?v=review-fixes-1';
-import { bloomEnvelope, bloomProfile, flowerCharacter, gestureStrength, rippleEnvelope, stepSpring } from './expressions.js?v=review-fixes-1';
-import { gardenSelection } from './studies.js?v=review-fixes-1';
-import { SeasonalParticles } from './snowfall.js?v=review-fixes-1';
-import { gardenPlanting, placeFlower, flowerDetail, groundHeight, meadowGrass, gardenAtmosphere, createContactShadows, updateContactShadows } from './composition.js?v=review-fixes-1';
-import { GroundSignals } from './ground-signals.js?v=review-fixes-1';
-import { currentLanguage, text } from './i18n.js?v=sound-invite-1';
+import { AsciiPollen } from './pollen.js';
+import { createLily, createPoppy, createChrysanthemum, makeChrysanthemumAssets, makeFlowerAssets, seededRandom, updateFlowerMotion } from './flowers.js';
+import { createSnowdrop, makeSnowdropAssets } from './snowdrops.js';
+import { GardenAudio, flowerNote, loadSoundLibrary } from './audio.js';
+import { bloomEnvelope, bloomProfile, flowerCharacter, gestureStrength, rippleEnvelope, stepSpring } from './expressions.js';
+import { gardenSelection } from './studies.js';
+import { SeasonalParticles } from './snowfall.js';
+import { gardenPlanting, placeFlower, flowerDetail, groundHeight, meadowGrass, gardenAtmosphere, createContactShadows, updateContactShadows } from './composition.js';
+import { GroundSignals } from './ground-signals.js';
+import { currentLanguage, text } from './i18n.js';
 
 const flowerFactories = { lily: createLily, poppy: createPoppy, snowdrop: createSnowdrop, chrysanthemum: createChrysanthemum };
 // Enough for 1.65x on a laptop and above 1x on a 1440p window. Slow devices

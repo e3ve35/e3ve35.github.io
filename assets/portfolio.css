@@ -132,26 +132,26 @@ body:not([data-page="garden"]) .flower-cursor { display: none; }
 }
 .portfolio-view [tabindex="-1"]:focus { outline: none; }
 .portfolio-view h2 em { color: var(--lilac); font-weight: normal; }
-.view-intro { max-width: 285px; margin: 27px 0 0; font-size: 13px; line-height: 1.9; color: var(--muted); }
+.view-intro { max-width: 300px; margin: 27px 0 0; font-size: 14px; line-height: 1.9; color: var(--muted); }
 .project-list { border-top: 1px solid var(--line); }
 .project { border-bottom: 1px solid var(--line); }
 .project summary { display: flex; align-items: center; gap: 17px; padding: 11px 0; list-style: none; cursor: pointer; }
 .project summary::-webkit-details-marker { display: none; }
 .project summary:focus-visible { outline: 1px solid var(--acid); outline-offset: -1px; }
-.project-index { font-size: 11px; color: #8f7f9b; width: 24px; flex-shrink: 0; }
+.project-index { font-size: 12px; color: #8f7f9b; width: 24px; flex-shrink: 0; }
 .project-heading { display: flex; flex-direction: column; gap: 4px; }
 .project-title {
   font-family: var(--serif); font-size: 29px;
   letter-spacing: -.01em; line-height: 1.08; transition: color .2s;
 }
-.project-kind { font-size: 11px; letter-spacing: .06em; color: #9788a2; }
+.project-kind { font-size: 12px; letter-spacing: .06em; color: #9788a2; }
 .project-mark { margin-left: auto; padding: 0 3px; font-family: Arial, sans-serif; font-size: 22px; font-weight: 200; color: #b7a6c5; }
 .project[open] .project-title, .project summary:hover .project-title { color: var(--lilac); }
 .project[open] .project-mark { transform: rotate(45deg); color: var(--lilac); }
 .project-description { margin: -2px 24px 17px 39px; }
-.project-description p { font-size: 13px; line-height: 1.85; color: #c0b4c8; margin: 0 0 14px; }
+.project-description p { font-size: 14px; line-height: 1.85; color: #c0b4c8; margin: 0 0 14px; }
 .project-links { display: flex; flex-wrap: wrap; gap: 14px 25px; }
-.project-links a { position: relative; font-size: 12px; color: #dbd4e1; }
+.project-links a { position: relative; font-size: 13px; color: #dbd4e1; }
 .project-links a > [aria-hidden="true"] { color: var(--lilac); margin-left: 8px; }
 .project-links a:hover > [aria-hidden="true"] { color: inherit; }
 .project-links a:hover { color: var(--acid); }
@@ -181,7 +181,7 @@ body:not([data-page="garden"]) .flower-cursor { display: none; }
 @media (min-width: 901px) and (max-height: 850px) {
   .work-view .eyebrow { margin-bottom: 18px; }
   .work-view h2 { font-size: 65px; }
-  .work-view .view-intro { margin-top: 15px; font-size: 12px; line-height: 1.7; }
+  .work-view .view-intro { margin-top: 15px; font-size: 13px; line-height: 1.7; }
   .work-view.has-work-preview .work-preview { margin-top: 20px; }
 }
 /* The portrait takes the height the view has left under the heading (the view
@@ -238,7 +238,7 @@ body:not([data-page="garden"]) .flower-cursor { display: none; }
 .email-link span { color: var(--lilac); font-family: ShareTech, monospace; font-size: .5em; }
 .email-link:hover span { color: inherit; }
 .email-link:hover { color: var(--acid); }
-.contact-links { display: flex; gap: 32px; margin-top: 34px; font-size: 12px; color: #b9a9c2; }
+.contact-links { display: flex; gap: 32px; margin-top: 34px; font-size: 13px; color: #b9a9c2; }
 .contact-links a { position: relative; }
 .contact-links [aria-hidden="true"] { margin-left: 7px; color: var(--lilac); }
 .contact-links a:hover [aria-hidden="true"] { color: inherit; }
@@ -255,7 +255,7 @@ body:not([data-page="garden"]) .flower-cursor { display: none; }
   .project-title { font-size: 24px; }
   .project summary { gap: 10px; }
   .project-description { margin-left: 32px; }
-  .view-intro { font-size: 12px; }
+  .view-intro { font-size: 13px; }
 }
 @media (max-width: 760px) {
   body[data-page="garden"] .garden-footer {
@@ -381,8 +381,8 @@ body:not([data-page="garden"]) .flower-cursor { display: none; }
   #scene, .content-shade, .page-nav a, .project-title { transition: none; }
 }
 
-html:is(:lang(zh-Hans), :lang(ja)) :is(.view-intro, .about-copy p:not(.large-copy), .project-description p) { font-size: 14px; }
-html:is(:lang(zh-Hans), :lang(ja)) .project-kind { font-size: 12px; }
+html:is(:lang(zh-Hans), :lang(ja)) :is(.view-intro, .about-copy p:not(.large-copy), .project-description p) { font-size: 15px; }
+html:is(:lang(zh-Hans), :lang(ja)) .project-kind { font-size: 13px; }
 html:is(:lang(zh-Hans), :lang(ja)) .about-copy p:not(.large-copy) { font-size: clamp(14px, .78vw, 16px); }
 html:is(:lang(zh-Hans), :lang(ja)) .about-copy .large-copy { line-height: 1.4; }
 

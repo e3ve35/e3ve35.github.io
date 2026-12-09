@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Evelyn Wu's portfolio garden. The site is buildless; this file only gives the test suite a standard entry point.",
   "scripts": {
-    "test": "node --test prototype/garden.test.mjs"
+    "test": "node --test assets/garden.test.mjs"
   },
   "engines": {
     "node": ">=20"

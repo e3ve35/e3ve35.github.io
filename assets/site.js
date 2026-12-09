@@ -1,11 +1,17 @@
-import { setupProjectPreviews } from './project-previews.js?v=project-previews-1';
-import { initializeLocale } from './i18n.js?v=sound-invite-1';
+import { setupProjectPreviews } from './project-previews.js';
+import { initializeLocale, text } from './i18n.js';
 
 const pages = ['garden', 'work', 'about', 'contact'];
 const views = [...document.querySelectorAll('[data-page-view]')];
 const links = [...document.querySelectorAll('[data-page-link]')];
 const garden = document.getElementById('garden');
 let currentPage;
+
+// Each view names itself in the tab, the history list and shared links.
+function syncTitle() {
+  const name = text('site.name');
+  document.title = currentPage && currentPage !== 'garden' ? `${text(`page.${currentPage}`)} · ${name}` : name;
+}
 
 function showPage({ focus = true } = {}) {
   const requested = window.location.hash.slice(1);
@@ -15,6 +21,7 @@ function showPage({ focus = true } = {}) {
   if (page === currentPage) return;
   currentPage = page;
   document.body.dataset.page = page;
+  syncTitle();
   for (const view of views) {
     view.hidden = view.dataset.pageView !== page;
     if (!view.hidden) view.scrollTop = 0;
@@ -39,6 +46,7 @@ function showPage({ focus = true } = {}) {
 
 // Native hash links support direct URLs, reloads, browser history, and keyboard use.
 initializeLocale();
+window.addEventListener('site:localechange', syncTitle);
 window.addEventListener('hashchange', () => showPage());
 showPage({ focus: false });
 

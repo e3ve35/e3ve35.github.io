@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.min.js';
-import { seededRandom } from './flowers.js?v=review-fixes-1';
-import { gardenAtmosphere } from './composition.js?v=review-fixes-1';
+import { seededRandom } from './flowers.js';
+import { gardenAtmosphere } from './composition.js';
 
 const TRACE_COUNT = 260;
 const GLYPH_COUNT = 110;

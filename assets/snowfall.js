@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.min.js';
-import { seededRandom } from './flowers.js?v=review-fixes-1';
+import { seededRandom } from './flowers.js';
 
 const flockPositions = [[0.52, 0.51, -6], [-0.28, 0.62, -9], [-1.08, 0.71, -12]];
 const birdsPerFlock = 5;

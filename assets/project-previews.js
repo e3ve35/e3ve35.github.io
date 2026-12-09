@@ -23,7 +23,8 @@ export function setupProjectPreviews(work, {
       }
     }
     work.classList.toggle('has-work-preview', desktop.matches);
-    selected.figure.querySelector('img').loading = 'eager';
+    // A hidden Work view leaves its image lazy, so the garden does not fetch it.
+    if (!work.hidden) selected.figure.querySelector('img').loading = 'eager';
     if (animate && desktop.matches && !reducedMotion.matches && !work.hidden) {
       selected.figure.animate?.([
         { opacity: 0, transform: 'translateY(6px)' },
@@ -43,10 +44,14 @@ export function setupProjectPreviews(work, {
   });
   const onResize = () => placeFigures();
   desktop.addEventListener('change', onResize);
+  // Opening Work is what first asks for the selected image.
+  const onPage = () => placeFigures();
+  window.addEventListener('garden:pagechange', onPage);
   placeFigures();
   return () => {
     handlers.forEach((remove) => remove());
     desktop.removeEventListener('change', onResize);
+    window.removeEventListener('garden:pagechange', onPage);
     for (const { figure, description } of entries) {
       figure.getAnimations?.().forEach((animation) => animation.cancel());
       description.prepend(figure);

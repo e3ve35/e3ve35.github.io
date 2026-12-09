@@ -1,4 +1,4 @@
-import { bloomProfile } from './expressions.js?v=review-fixes-1';
+import { bloomProfile } from './expressions.js';
 
 const MIDI = [50, 53, 55, 57, 60, 62, 65, 67, 69, 72, 74, 77];
 const POPPY_MIDI = [45, 48, 50, 52, 55, 57, 60, 62, 64, 67, 69, 72];

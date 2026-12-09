@@ -1460,6 +1460,19 @@ test('every module is imported under one URL, so the browser loads it once', () 
   for (const [file, versions] of urls) assert.equal(versions.size, 1, `${file} is imported as ${[...versions].join(' and ')}`);
 });
 
+test('the page versions every module in its import map, and the modules carry no version of their own', () => {
+  const page = sourceOf('../index.html');
+  const map = JSON.parse(page.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1]).imports;
+  const entry = page.match(/src="\.\/assets\/main\.js\?v=([\w-]+)"/);
+  assert.ok(entry, 'main.js is loaded with a version');
+  for (const name of gardenModules) {
+    assert.doesNotMatch(sourceOf(`./${name}`), /from '\.\/[\w-]+\.js\?/, `${name} imports a module with its own version`);
+    if (name === 'main.js') continue;
+    assert.equal(map[`./assets/${name}`], `./assets/${name}?v=${entry[1]}`, `${name} is missing from the import map or has another version`);
+  }
+  assert.equal(Object.keys(map).length, gardenModules.length - 1);
+});
+
 test('a failed sound setup is cleared away, and the next attempt builds one set of voices', async (context) => {
   const previousWindow = globalThis.window;
   const previousDocument = globalThis.document;

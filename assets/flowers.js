@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.min.js';
-import { createPetalSurfaces } from './petal-surfaces.js?v=autumn-veins-1';
+import { createPetalSurfaces } from './petal-surfaces.js';
 
 export const pearlFinish = Object.freeze({
   color: '#e6edf1', metalness: 1, roughness: 0.22, envMapIntensity: 1.9,
