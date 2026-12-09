@@ -391,3 +391,31 @@ html:is(:lang(zh-Hans), :lang(ja)) .about-copy .large-copy { line-height: 1.4; }
   .specimen-card { top: 96px; }
   .portfolio-view { top: 112px; }
 }
+
+/* Sound invitation: when the garden is ready the sound button waits, enlarged,
+   where the playing instructions later appear, then travels to its usual place. main.js
+   measures the distance and sets --invite-x and --invite-y. */
+.sound-toggle {
+  transition: transform .75s cubic-bezier(.3, .7, .2, 1), font-size .75s, padding .75s, gap .75s, background-color .75s, border-color .75s;
+}
+.sound-toggle svg { transition: width .75s, height .75s; }
+body[data-sound-invite="open"] .controls .sound-toggle {
+  /* Grown with real type and padding: a scale transform would blur the text. */
+  transform: translate(var(--invite-x, 0px), var(--invite-y, 0px));
+  z-index: 5;
+  min-height: 44px;
+  gap: 12px;
+  padding: 15px 25px;
+  font-size: 17px;
+  /* The button's usual box with a lighter fill; phones leave it unboxed at rest. */
+  border: 1px solid #8b839457;
+  background: #12101638;
+  color: var(--paper);
+  white-space: nowrap;
+}
+body[data-sound-invite="open"] .sound-toggle svg { width: 22px; height: 22px; }
+@media (max-width: 600px) {
+  body[data-sound-invite="open"] .controls .sound-toggle { padding: 13px 20px; font-size: 15px; }
+}
+/* One instruction at a time. */
+body[data-sound-invite="open"] .hint-line { opacity: 0; }

@@ -1,4 +1,4 @@
-import './site.js?v=review-fixes-1';
+import './site.js?v=sound-invite-1';
 import * as THREE from './vendor/three.module.min.js';
 import { AsciiPollen } from './pollen.js?v=seasonal-pollen-1';
 import { createLily, createPoppy, createChrysanthemum, makeChrysanthemumAssets, makeFlowerAssets, seededRandom, updateFlowerMotion } from './flowers.js?v=review-fixes-1';
@@ -9,7 +9,7 @@ import { gardenSelection } from './studies.js?v=review-fixes-1';
 import { SeasonalParticles } from './snowfall.js?v=review-fixes-1';
 import { gardenPlanting, placeFlower, flowerDetail, groundHeight, meadowGrass, gardenAtmosphere, createContactShadows, updateContactShadows } from './composition.js?v=review-fixes-1';
 import { GroundSignals } from './ground-signals.js?v=review-fixes-1';
-import { currentLanguage, text } from './i18n.js?v=review-fixes-1';
+import { currentLanguage, text } from './i18n.js?v=sound-invite-1';
 
 const flowerFactories = { lily: createLily, poppy: createPoppy, snowdrop: createSnowdrop, chrysanthemum: createChrysanthemum };
 // Enough for 1.65x on a laptop and above 1x on a 1440p window. Slow devices
@@ -53,7 +53,7 @@ function syncMotion() {
 syncMotion();
 
 function syncSoundLabel() {
-  soundLabel.textContent = text(soundTuning ? 'sound.tuning' : audio.enabled ? 'sound.on' : 'sound.enable');
+  soundLabel.textContent = text(soundTuning ? 'sound.tuning' : audio.enabled ? 'sound.on' : soundInviteOpen() ? 'sound.invite' : 'sound.enable');
 }
 syncSoundLabel();
 
@@ -66,11 +66,54 @@ renderStatus();
 window.addEventListener('site:localechange', () => {
   syncMotion();
   syncSoundLabel();
+  placeSoundInvite();
   renderStatus();
   app?.syncStudyLabels();
 });
 
+// The sound button first waits, enlarged, over the garden, and travels to its
+// corner only when it is chosen. Shown once per page load.
+let soundInviteSettled = false;
+function soundInviteOpen() { return document.body.dataset.soundInvite === 'open'; }
+function placeSoundInvite() {
+  if (!soundInviteOpen()) return;
+  // Measure the resting place without the offset, and move without animating.
+  soundButton.style.transition = 'none';
+  soundButton.style.transform = 'none';
+  const rest = soundButton.getBoundingClientRect();
+  soundButton.style.transform = '';
+  // The button waits where the playing instructions appear once it has left.
+  const hint = $('.hint-line').getBoundingClientRect();
+  const x = hint.width ? hint.left + hint.width / 2 : window.innerWidth / 2;
+  const y = hint.height ? hint.top + hint.height / 2 : window.innerHeight * 0.6;
+  soundButton.style.setProperty('--invite-x', `${Math.round(x - (rest.left + rest.width / 2))}px`);
+  soundButton.style.setProperty('--invite-y', `${Math.round(y - (rest.top + rest.height / 2))}px`);
+  soundButton.getBoundingClientRect();
+  soundButton.style.transition = '';
+}
+function openSoundInvite() {
+  if (soundInviteOpen() || soundInviteSettled || audio.enabled) return;
+  if (document.body.dataset.gardenState !== 'ready' || document.body.dataset.page !== 'garden') return;
+  document.body.dataset.soundInvite = 'open';
+  syncSoundLabel();
+  placeSoundInvite();
+}
+function settleSoundInvite({ remember = true } = {}) {
+  if (!soundInviteOpen()) return;
+  delete document.body.dataset.soundInvite;
+  if (remember) soundInviteSettled = true;
+  syncSoundLabel();
+}
+window.addEventListener('resize', placeSoundInvite);
+// The label's width changes when the web font arrives and with the language.
+new ResizeObserver(placeSoundInvite).observe(soundButton);
+window.addEventListener('garden:pagechange', (event) => {
+  if (event.detail.page === 'garden') openSoundInvite();
+  else settleSoundInvite({ remember: false });
+});
+
 async function toggleSound() {
+  settleSoundInvite();
   soundButton.disabled = true;
   try {
     if (audio.enabled) {
@@ -846,6 +889,7 @@ class Garden {
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault();
       audio.mute();
+      settleSoundInvite({ remember: false });
       soundButton.setAttribute('aria-pressed', 'false');
       syncSoundLabel();
       $('#fallback').hidden = false;
@@ -1047,6 +1091,7 @@ class Garden {
 
 try {
   app = new Garden();
+  openSoundInvite();
   (window.requestIdleCallback || ((load) => setTimeout(load, 1500)))(() => loadSoundLibrary().catch(() => {}), { timeout: 4000 });
 } catch (error) {
   console.error('Garden initialization failed:', error);
