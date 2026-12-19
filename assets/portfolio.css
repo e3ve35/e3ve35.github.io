@@ -4,7 +4,7 @@
   backdrop-filter: none;
   text-shadow: 0 1px 2px #09070de6, 0 0 6px #09070da8;
 }
-.specimen-meta, .specimen-footer { color: #e0d4e4; }
+.specimen-meta { color: #e0d4e4; }
 .specimen-card.playing .signal i { transform: scaleY(var(--signal-strength, 1)); transition: height .1s, transform .08s; }
 /* The footer belongs to the garden: seasons on the left, controls on the right.
    The other pages have nothing to put in it, so it is not shown there. */
@@ -187,8 +187,8 @@ body:not([data-page="garden"]) .flower-cursor { display: none; }
 /* The portrait takes the height the view has left under the heading (the view
    is 100vh - 191px with a 5vh foot; above it sit the eyebrow, two title lines,
    and the gaps), so heading and photo fit without scrolling on short windows. */
+.about-view { --title-size: clamp(64px, 7.4vw, 116px); }
 .about-portrait {
-  --title-size: clamp(64px, 7.4vw, 116px);
   --room: calc(95vh - 286px - 1.84 * var(--title-size));
   width: clamp(160px, calc(4 / 3 * var(--room)), 420px); max-width: 100%; margin: 30px 0 0;
   border: 1px solid #c6b2db4d; background: #120e19;
@@ -197,15 +197,16 @@ body:not([data-page="garden"]) .flower-cursor { display: none; }
 .about-portrait img { display: block; width: 100%; height: auto; }
 /* Short desktop windows trade some title size for a larger portrait, as Work does. */
 @media (min-width: 901px) and (max-height: 850px) {
-  .about-view h2 { font-size: clamp(64px, 5.7vw, 84px); }
-  .about-portrait { --title-size: clamp(64px, 5.7vw, 84px); margin-top: 26px; }
+  .about-view { --title-size: clamp(64px, 5.7vw, 84px); }
+  .about-view h2 { font-size: var(--title-size); }
+  .about-portrait { margin-top: 26px; }
 }
 /* The copy sits level with the middle of the heading and photo, and its
    measure and type keep growing with the window on wide screens. */
 .about-copy { align-self: center; max-width: clamp(610px, 38vw, 780px); }
-/* On desktop the heading's parts sit straight on the grid, so the first line of
-   the copy shares a baseline with the first line of the title. Narrower
-   two-column windows keep the copy centred beside the heading. */
+/* On desktop the heading's parts sit straight on the grid, so the copy can
+   start level with the title. Narrower two-column windows keep the copy
+   centred beside the heading. */
 @media (min-width: 901px) {
   .about-view .view-grid { grid-template-rows: auto auto 1fr; row-gap: 0; }
   .about-view .view-heading { display: contents; }
@@ -218,6 +219,13 @@ body:not([data-page="garden"]) .flower-cursor { display: none; }
   font-size: clamp(30px, 2.75vw, 58px); line-height: 1.26; letter-spacing: -.01em; color: #e4dce9;
 }
 .large-copy em { color: var(--lilac); font-weight: normal; }
+/* In Latin type the tops of the capitals in the title and in the lead line up:
+   a capital starts .08em under the top of the title's line box and .25em under
+   the lead's. Chinese and Japanese keep the shared first baseline. */
+@media (min-width: 901px) {
+  html:not(:lang(zh-Hans), :lang(ja)) :is(.about-view h2, .about-copy) { align-self: start; }
+  html:not(:lang(zh-Hans), :lang(ja)) .about-copy .large-copy { margin-top: calc(.08 * var(--title-size) - .25 * clamp(30px, 2.75vw, 58px)); }
+}
 .about-copy p:not(.large-copy) { font-size: clamp(13px, .78vw, 16px); line-height: 1.95; color: #b8aabd; margin: 0 0 16px; }
 /* Experience and education: one row each, years, then role, then place. The
    section labels share the small label style the project list uses. */
